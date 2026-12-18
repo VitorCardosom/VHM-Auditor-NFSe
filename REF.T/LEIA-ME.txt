@@ -1,0 +1,18 @@
+PLANILHA DE REFERÊNCIA (não vem com o programa)
+
+O VHM precisa da planilha da Reforma Tributária (.xlsx) com as abas:
+  - CST IBS-CBS
+  - cClassTrib IBS-CBS
+  - Serviços (LC 116)
+
+Como usar:
+  1. Abra o VHM, vá em "Configurações" e clique em "Escolher planilha...".
+     (Na primeira abertura o programa já pede o arquivo.)
+  2. Selecione o arquivo .xlsx. O programa confere o formato e avisa o que estiver errado.
+
+Se preferir, copie o arquivo para esta pasta (REF.T) com o nome
+  Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx
+e ele será encontrado sozinho.
+
+Formato exato exigido: docs/03-trocar-planilha.md
+O arquivo mapa_cnae_servico.csv (nesta pasta) é parte do programa: veja docs/04-mapa-de-cnae.md.

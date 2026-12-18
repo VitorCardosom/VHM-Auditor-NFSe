@@ -1,0 +1,21 @@
+# Dados de clientes e material de terceiros: nunca publicar
+*.xml
+!exemplos/*.xml
+*.pdf
+Relatorios_PDF/
+Lote_*/
+REF.T/*.xlsx
+REF.T/*.xls
+Escritorio*.json
+
+# Gerados
+dist/
+build/
+__pycache__/
+*.pyc
+*.exe
+*.spec.bak
+_pyinstaller_build/
+_backup*/
+.venv/
+venv/

@@ -1,0 +1,76 @@
+VHM — LICENÇA DE USO E REDISTRIBUIÇÃO GRATUITA, SEM MODIFICAÇÃO
+
+Copyright (c) 2026 VHM — Vitor H. Cardoso de Moura. Todos os direitos reservados, exceto o que esta licença concede expressamente.
+
+"Software" significa o programa VHM Auditor NFS-e, o seu código-fonte, os executáveis, os instaladores, os arquivos de dados
+próprios (como mapa_cnae_servico.csv), os ícones e a documentação que acompanham esta licença.
+
+1. O QUE VOCÊ PODE FAZER
+   Fica concedida a qualquer pessoa, sem custo, a permissão de:
+   a) usar o Software para qualquer finalidade, inclusive no trabalho profissional (por exemplo, por um escritório de
+      contabilidade para atender seus clientes);
+   b) copiar e redistribuir o Software, SOMENTE DE FORMA GRATUITA;
+   desde que, em toda cópia ou redistribuição:
+   c) o Software seja entregue IDÊNTICO ao original, sem nenhuma modificação;
+   d) esta licença, o aviso de direitos autorais acima e o nome do autor sejam mantidos integralmente.
+
+   A VENDA É PROIBIDA. Sem autorização prévia e por escrito do autor, ninguém pode vender, alugar, sublicenciar, cobrar
+   assinatura ou qualquer outro valor pelo Software ou por cópias dele, nem incluí-lo em produto, pacote ou serviço pago
+   em que ele seja oferecido como parte do que é cobrado. Cobrar pelos SEUS serviços (como contabilidade, consultoria ou
+   emissão de notas) é permitido, desde que o Software em si não seja objeto da cobrança.
+
+   Não é modificação do Software o uso normal das funções do próprio programa: escolher a planilha de referência, editar o mapa de
+   CNAE (mapa_cnae_servico.csv) pela opção do programa para ajustar as SUAS recomendações, configurar os dados do escritório
+   e gerar PDFs. Esse mapa editado é de uso pessoal e não pode ser redistribuído como se fosse o Software.
+
+2. O QUE VOCÊ NÃO PODE FAZER, SEM AUTORIZAÇÃO PRÉVIA E POR ESCRITO DO AUTOR
+   a) modificar, adaptar, traduzir, descompilar para alterar, ou criar obras derivadas do Software;
+   b) redistribuir versões modificadas, ainda que parcialmente;
+   c) copiar trechos do código ou dos arquivos de dados para outros projetos;
+   d) remover, ocultar ou alterar esta licença, os avisos de direitos autorais, o nome "VHM" ou o nome do autor
+      (inclusive os exibidos na tela "Sobre" e nas propriedades do executável);
+   e) apresentar o Software, ou uma versão dele, como de autoria de outra pessoa.
+
+3. O QUE ESTA LICENÇA NÃO COBRE
+   O Software não inclui planilhas, tabelas oficiais ou materiais de terceiros. Cada um continua regido pela sua própria
+   licença (veja o arquivo NOTICES.md). Os dados que você auditar e os PDFs que gerar são seus.
+
+4. NATUREZA DESTA LICENÇA
+   O código-fonte pode ser lido publicamente, mas esta NÃO é uma licença de software livre ou de código aberto no sentido
+   definido pela Open Source Initiative, porque não permite modificação.
+
+5. SEM GARANTIA
+   O SOFTWARE É FORNECIDO "NO ESTADO EM QUE SE ENCONTRA", SEM GARANTIA DE QUALQUER TIPO, EXPRESSA OU IMPLÍCITA, INCLUINDO
+   ADEQUAÇÃO A UMA FINALIDADE ESPECÍFICA. O Software é uma ferramenta de apoio e NÃO substitui a análise de um contador
+   nem a legislação vigente. O autor não responde por perdas ou danos decorrentes do uso, incluindo multas, tributos ou
+   notas fiscais emitidas com dados incorretos.
+
+6. ENCERRAMENTO
+   Esta licença termina automaticamente se você descumprir qualquer condição dela. Nesse caso, você deve parar de usar e
+   de redistribuir o Software.
+
+7. LEI APLICÁVEL
+   Esta licença é regida pelas leis da República Federativa do Brasil.
+
+------------------------------------------------------------------------------------------------------------------------
+ENGLISH SUMMARY (the Portuguese text above prevails if there is any difference)
+
+VHM — LICENSE FOR USE AND FREE REDISTRIBUTION WITHOUT MODIFICATION
+Copyright (c) 2026 VHM — Vitor H. Cardoso de Moura. All rights reserved except as expressly granted here.
+
+You may use the Software, including in professional work, and copy and redistribute it FREE OF CHARGE ONLY, provided that every copy
+is IDENTICAL to the original (no modifications) and keeps this license, the copyright notice and the author's name intact.
+
+SELLING IS PROHIBITED: without the author's written permission nobody may sell, rent, sublicense or charge any fee for the Software or
+copies of it, or bundle it into a paid product or service where it is part of what is charged. Charging for your own services is allowed.
+
+Normal use of its own functions (choosing the reference spreadsheet, editing the CNAE map, setting up the office data) is not modification; an edited map is for your own use and may not be redistributed as the Software.
+
+Without the author's prior written permission you may NOT modify, adapt, translate or create derivative works; redistribute
+modified versions; copy parts of the code or data files into other projects; remove or alter notices, the "VHM" name or the
+author's name; or present it as someone else's work.
+
+Third-party data and libraries are not included and keep their own licenses (see NOTICES.md). This is a source-available
+license, not an open-source license as defined by the OSI. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+and does not replace the advice of a tax professional. The license terminates automatically upon breach. Governed by the laws
+of Brazil.

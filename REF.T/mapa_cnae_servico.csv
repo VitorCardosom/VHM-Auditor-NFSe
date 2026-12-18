@@ -1,0 +1,103 @@
+cnae;atividade;item_lc116;nbs;cclasstrib;revisar;observacao
+0161003;Preparação de terreno, cultivo e colheita;7.16;119011000;000001;sim;Se o serviço for a produtor rural, avaliar cClassTrib 200038 (insumo agropecuário) ou 515001 (diferimento)
+0161099;Apoio à agricultura;7.16;119011000;000001;sim;Se o serviço for a produtor rural, avaliar cClassTrib 200038 (insumo agropecuário) ou 515001 (diferimento)
+0162803;Manejo de animais;5.08;114056000;000001;sim;A LC 116 não tem item próprio para manejo de animais
+0163600;Atividades de pós-colheita;7.16;119011000;000001;sim;Se o serviço for a produtor rural, avaliar cClassTrib 200038 ou 515001
+1813001;Impressão de material publicitário;13.05;121012100;000001;;
+1813001;Impressão de material publicitário;24.01;126060000;000001;;
+1822901;Encadernação e plastificação;14.08;121012200;000001;;
+2539001;Usinagem, tornearia e solda;14.05;120029000;000001;sim;Industrialização por encomenda: confirmar se é serviço (ISS) ou venda com ICMS
+2542000;Artigos de serralheria;14.13;101075000;000001;;
+4120400;Construção de edifícios;7.02;101011100;200046;;NBS padrão: edificação residencial de até dois pavimentos. Trocar conforme a obra
+4120400;Construção de edifícios;7.02;101011200;200046;;
+4120400;Construção de edifícios;7.02;101012200;200046;;
+4120400;Construção de edifícios;7.02;101029000;200046;;
+4120400;Construção de edifícios;7.05;101011100;200046;;
+4321500;Instalação e manutenção elétrica;7.02;101061100;200046;;
+4321500;Instalação e manutenção elétrica;7.02;101061900;200046;;
+4321500;Instalação e manutenção elétrica;14.06;101061900;000001;;
+4322301;Instalações hidráulicas, sanitárias e de gás;7.02;101062100;200046;;
+4322301;Instalações hidráulicas, sanitárias e de gás;7.02;101062200;200046;;
+4322301;Instalações hidráulicas, sanitárias e de gás;7.02;101064000;200046;;
+4329101;Instalação de painéis publicitários;24.01;126060000;000001;sim;Confirmar se é comunicação visual (24.01) ou apenas montagem (14.06)
+4329101;Instalação de painéis publicitários;14.06;101069000;000001;sim;
+4330404;Pintura de edifícios;7.05;101073000;200046;;
+4330404;Pintura de edifícios;7.02;101073000;200046;;
+4330405;Aplicação de revestimentos e resinas;7.06;101074000;200046;;
+4399101;Administração de obras;7.02;101029000;200046;;
+4399101;Administração de obras;7.19;114033000;200052;;
+4399103;Obras de alvenaria;7.02;101056000;200046;;
+4399103;Obras de alvenaria;7.05;101011100;200046;;
+4520001;Manutenção e reparação mecânica de veículos;14.01;120013110;000001;;
+4520005;Lavagem, lubrificação e polimento de veículos;14.01;118032900;000001;;
+4611700;Representação comercial de matérias-primas agrícolas;10.09;102010000;000001;;
+4615000;Representação comercial de eletrodomésticos e móveis;10.09;102010000;000001;;
+4617600;Representação comercial de alimentos e bebidas;10.09;102010000;000001;;
+4618403;Representação comercial de jornais e revistas;10.09;102010000;000001;;
+4618499;Outros representantes comerciais especializados;10.09;102010000;000001;;
+4619200;Representação comercial de mercadorias em geral;10.09;102010000;000001;;
+4930202;Transporte rodoviário de carga;16.02;105011900;000001;;Se a carga for de tipo específico (granel, frigorificada, perigosa), trocar o NBS
+4930202;Transporte rodoviário de carga;16.02;105011210;000001;;
+4930202;Transporte rodoviário de carga;16.02;105011220;000001;;
+5223100;Estacionamento de veículos;11.01;106043000;000001;;
+5811500;Edição de livros;13.05;121011000;000001;sim;
+6010100;Atividades de rádio;17.25;114063900;000001;sim;Venda de espaço publicitário. A radiodifusão em si tem imunidade (410010): confirmar o que a nota cobra
+6010100;Atividades de rádio;1.09;117032200;000001;;
+6201501;Desenvolvimento de programas sob encomenda;1.04;115022000;000001;;
+6201501;Desenvolvimento de programas sob encomenda;1.01;115022000;000001;;
+6201501;Desenvolvimento de programas sob encomenda;1.02;115022000;000001;;
+6202300;Licenciamento de programas customizáveis;1.05;111032200;000001;;
+6202300;Licenciamento de programas customizáveis;1.04;115022000;000001;;
+6203100;Licenciamento de programas não customizáveis;1.05;111032200;000001;;
+6204000;Consultoria em tecnologia da informação;1.06;115011000;000001;;
+6821801;Corretagem na compra e venda de imóveis;10.05;110012100;200046;;NBS padrão: imóveis residenciais
+6821801;Corretagem na compra e venda de imóveis;10.05;110012200;200046;;
+6821802;Corretagem no aluguel de imóveis;10.05;110012100;200046;sim;A tabela oficial não tem NBS próprio de corretagem de locação no item 10.05
+6822600;Gestão e administração imobiliária;17.12;110011100;200046;;NBS padrão: imóveis residenciais
+6822600;Gestão e administração imobiliária;17.12;110011290;200046;;
+6911701;Serviços advocatícios;17.14;113012000;200052;;
+6911701;Serviços advocatícios;17.14;113011000;200052;;
+6920601;Atividades de contabilidade;17.19;113022100;200052;;
+6920601;Atividades de contabilidade;17.19;113022200;200052;;
+6920601;Atividades de contabilidade;17.19;113022300;200052;;
+7020400;Consultoria em gestão empresarial;17.01;114011900;000001;;
+7020400;Consultoria em gestão empresarial;17.01;114013900;000001;;
+7111100;Serviços de arquitetura;7.01;114021200;200052;;NBS padrão: projeto residencial
+7111100;Serviços de arquitetura;7.01;114021300;200052;;
+7111100;Serviços de arquitetura;7.01;114021100;200052;;
+7112000;Serviços de engenharia;7.01;114039000;200052;;
+7112000;Serviços de engenharia;7.01;114031000;200052;;
+7112000;Serviços de engenharia;7.01;114032110;200052;;
+7112000;Serviços de engenharia;7.01;114032120;200052;;
+7112000;Serviços de engenharia;7.01;114032900;200052;;
+7119703;Desenho técnico de arquitetura e engenharia;32.01;114099000;000001;;
+7119704;Perícia técnica de segurança do trabalho;17.09;114044900;000001;;
+7119799;Atividades técnicas de engenharia e arquitetura;7.01;114039000;200052;sim;
+7319002;Promoção de vendas;17.06;114061900;000001;;
+7319002;Promoção de vendas;17.06;114061100;000001;;
+7319002;Promoção de vendas;17.06;114061200;000001;;
+7723300;Aluguel de objetos do vestuário;99.04.01;111026000;000001;;
+7732201;Aluguel de máquinas para construção sem operador;99.04.01;111013000;000001;;
+8111700;Serviços combinados de apoio a edifícios;17.12;114012100;000001;sim;
+8211300;Serviços de escritório e apoio administrativo;17.02;118064000;000001;;
+8219901;Fotocópias;13.04;118065100;000001;;
+8219999;Preparação de documentos e apoio administrativo;17.02;118065300;000001;;
+8219999;Preparação de documentos e apoio administrativo;17.02;118064000;000001;;
+8291100;Cobranças e informações cadastrais;17.22;118062000;000001;;
+8299706;Casas lotéricas;19.01;109051100;000001;sim;Único NBS que a tabela oficial traz para o item 19.01
+8299799;Outros serviços prestados a empresas;17.02;118065900;000001;sim;CNAE genérico: confirmar qual serviço a empresa de fato presta
+8533300;Pós-graduação e extensão;8.01;122042000;200028;;
+8533300;Pós-graduação e extensão;8.01;122043000;200028;;
+8599604;Treinamento profissional e gerencial;8.02;122051900;000001;;
+8599699;Outras atividades de ensino;8.02;122051900;000001;;
+8610102;Pronto-socorro e urgências hospitalares;4.03;123011500;200029;;
+8610102;Pronto-socorro e urgências hospitalares;4.01;123012200;200029;;
+8630501;Atividade médica com procedimentos cirúrgicos;4.01;123012200;200029;;
+8630503;Atividade médica restrita a consultas;4.01;123012200;200029;;
+8650004;Fisioterapia;4.08;123019200;200029;;
+8650099;Profissionais de saúde não especificados;4.08;123019900;200029;sim;CNAE genérico: confirmar a especialidade
+9511800;Reparação de computadores e periféricos;14.01;120012000;000001;;
+9511800;Reparação de computadores e periféricos;14.02;120012000;000001;;
+9521500;Reparação de eletroeletrônicos domésticos;14.01;120018100;000001;;
+9521500;Reparação de eletroeletrônicos domésticos;14.02;120018100;000001;;
+9609208;Higiene e embelezamento de animais;5.08;114056000;000001;;
