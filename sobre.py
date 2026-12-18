@@ -1,7 +1,7 @@
 """Identificação do programa, versão e autoria."""
 
 NOME = "VHM Auditor NFS-e"
-VERSAO = "1.0.0"
+VERSAO = "1.1.0"
 MARCA = "VHM"
 AUTOR = "Vitor H. Cardoso de Moura"
 ANO = "2026"

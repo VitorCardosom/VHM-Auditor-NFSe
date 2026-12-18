@@ -5,6 +5,7 @@
 Relatorios_PDF/
 Lote_*/
 REF.T/*.xlsx
+!REF.T/tabela_reforma_receita.xlsx
 REF.T/*.xls
 Escritorio*.json
 

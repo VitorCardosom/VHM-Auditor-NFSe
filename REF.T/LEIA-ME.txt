@@ -1,18 +1,13 @@
-PLANILHA DE REFERÊNCIA (não vem com o programa)
+TABELA DE REFERÊNCIA
 
-O VHM precisa da planilha da Reforma Tributária (.xlsx) com as abas:
+tabela_reforma_receita.xlsx = tabela oficial gerada dos dados públicos da Receita Federal (licença MIT).
+Ela já vem com o programa. Para atualizar: no VHM, Configurações -> "Atualizar tabela da Receita".
+
+Para usar OUTRA planilha, ela precisa ter as abas:
   - CST IBS-CBS
   - cClassTrib IBS-CBS
   - Serviços (LC 116)
-
-Como usar:
-  1. Abra o VHM, vá em "Configurações" e clique em "Escolher planilha...".
-     (Na primeira abertura o programa já pede o arquivo.)
-  2. Selecione o arquivo .xlsx. O programa confere o formato e avisa o que estiver errado.
-
-Se preferir, copie o arquivo para esta pasta (REF.T) com o nome
-  Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx
-e ele será encontrado sozinho.
+e ser escolhida em Configurações -> "Escolher planilha...". O programa confere o formato antes de aceitar.
 
 Formato exato exigido: docs/03-trocar-planilha.md
 O arquivo mapa_cnae_servico.csv (nesta pasta) é parte do programa: veja docs/04-mapa-de-cnae.md.

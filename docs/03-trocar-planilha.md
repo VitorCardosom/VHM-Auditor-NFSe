@@ -1,17 +1,26 @@
-# 3. Escolher ou atualizar a planilha de referência
+# 3. Tabela de referência: atualizar ou trocar
 
-O programa usa uma planilha `.xlsx` com as tabelas oficiais da Reforma Tributária. Ela **não vem junto** com o programa.
-
-## Escolher (primeira vez) ou trocar por uma mais nova
-1. Abra **Configurações**.
-2. Clique em **Escolher planilha...** e selecione o arquivo `.xlsx`.
-3. O programa **confere o formato** antes de aceitar. Se estiver certo, carrega e mostra quantas regras leu
-   (ex.: *1598 regras de serviços e 173 classificações*). Se estiver errado, mostra o que falta e **não troca nada**.
-4. Para voltar à planilha padrão (a que estiver na pasta `REF.T`), clique em **Voltar à planilha padrão**.
+O programa **já vem com a tabela oficial** da Reforma Tributária, gerada diretamente dos dados públicos da Receita Federal
+(repositório `ReceitaFederal/calculadora-rtc-regime-regular`, licença MIT). Não é preciso baixar nem comprar nada.
 
 ![Configurações](img/tela-configuracoes.png)
 
-A escolha fica salva; não precisa repeti-la.
+Em **Configurações** você vê a tabela em uso, quantas regras ela tem, a data de vigência e o commit da Receita de onde veio.
+
+## Atualizar quando a Receita publicar dados novos
+1. **Configurações → Atualizar tabela da Receita**.
+2. Confirme. O programa baixa os dados públicos (cerca de 5 MB), monta a base oficial e gera a tabela nova. Leva cerca de um minuto.
+3. A tabela nova só substitui a atual depois de conferida; se algo falhar, a atual continua em uso.
+
+Precisa de internet. Nenhum dado seu ou dos seus clientes é enviado. Para voltar à tabela original do programa, clique em
+**Voltar à tabela que veio com o programa**.
+
+> Depois de atualizar, confira o `mapa_cnae_servico.csv`: se a Receita mudar uma combinação de NBS, a linha do mapa que a usa
+> deixa de ser reconhecida e o CNAE aparece como "sem mapeamento" ([04](04-mapa-de-cnae.md)).
+
+## Usar outra planilha
+Se você tem uma planilha própria no mesmo formato, clique em **Escolher planilha...**. O programa **confere o formato** antes de
+aceitar; se houver erro, mostra o que falta e **não troca nada**.
 
 ## Formato exigido
 Arquivo `.xlsx` (não `.xls` nem `.csv`) com **estas 3 abas**, com os nomes exatos. A **linha 1 é o cabeçalho** e os dados começam na linha 2.
@@ -65,17 +74,6 @@ A comparação dos cabeçalhos ignora maiúsculas e acentos.
 | "está sem dados abaixo do cabeçalho" | Aba vazia | Confira se copiou os dados |
 | "não parece uma planilha do Excel (.xlsx) válida" | Arquivo corrompido, de outro formato ou aberto no Excel | Salve como `.xlsx`, feche o Excel e tente de novo |
 
-## Atualizar quando a Receita publicar uma versão nova
-1. Obtenha a planilha atualizada (do seu fornecedor, ou monte-a a partir dos dados públicos da Receita no repositório
-   `github.com/ReceitaFederal/calculadora-rtc-regime-regular`).
-2. Mantenha os nomes das abas e a ordem das colunas descritos acima. A forma mais simples é **copiar a planilha atual e substituir as linhas**.
-3. Em **Configurações → Escolher planilha...**, selecione o arquivo novo.
-4. Rode a auditoria de uma nota conhecida e confira o resultado. Depois, rode os testes, se você for desenvolvedor ([06](06-para-desenvolvedores.md)).
-
-> Os dados brutos publicados pela Receita não estão, necessariamente, neste formato de planilha; por isso pode ser preciso montá-la.
-> Depois de trocar a planilha, confira o `mapa_cnae_servico.csv`: se a Receita alterar uma combinação de NBS, a linha do mapa que a usa
-> deixa de ser reconhecida ([04](04-mapa-de-cnae.md)).
-
-## Para deixar a planilha "padrão"
-Copie o arquivo para a pasta `REF.T` ao lado do programa com o nome `Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx`.
-Para testes, também vale a variável de ambiente `AUDITOR_PLANILHA` com o caminho do arquivo.
+## Para quem usa pelo código
+A mesma atualização pode ser feita com `python tabela_receita.py` ([06](06-para-desenvolvedores.md)).
+Para testes, a variável de ambiente `AUDITOR_PLANILHA` indica outra planilha.

@@ -1,13 +1,15 @@
 # Avisos de terceiros
 
-Este programa **não inclui** nenhuma planilha ou material de terceiros. Os dados e bibliotecas abaixo
-têm licenças próprias, que continuam valendo.
+Os dados e bibliotecas abaixo têm licenças próprias, que continuam valendo e **não** são alteradas pela licença do VHM.
 
-## Dados tributários
-As tabelas de CST, cClassTrib e serviços (LC 116 x NBS) usadas na auditoria são publicadas pela Receita Federal
-do Brasil no repositório `github.com/ReceitaFederal/calculadora-rtc-regime-regular`, sob licença MIT
-(Copyright (c) 2026 Receita Federal do Brasil). Quem redistribuir esses dados deve manter esse aviso.
-Planilhas montadas por terceiros a partir desses dados têm os termos de cada autor.
+## Dados tributários (incluídos: `REF.T/tabela_reforma_receita.xlsx`)
+As tabelas de CST, cClassTrib e serviços (LC 116 x NBS) são publicadas pela Receita Federal do Brasil no repositório
+`github.com/ReceitaFederal/calculadora-rtc-regime-regular`, sob licença MIT (Copyright (c) 2026 Receita Federal do Brasil).
+
+O arquivo `REF.T/tabela_reforma_receita.xlsx` é gerado automaticamente desses dados pelo `tabela_receita.py`, sem alteração de
+conteúdo; a aba **Leia-me** traz o commit de origem, a data de vigência e o texto completo da licença MIT. Esse arquivo segue a
+licença MIT da Receita (não a do VHM): pode ser usado, copiado e redistribuído livremente, mantido o aviso.
+O VHM não tem vínculo com a Receita Federal.
 
 ## Bibliotecas usadas
 | Biblioteca | Uso | Licença |

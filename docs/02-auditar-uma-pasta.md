@@ -3,7 +3,7 @@
 Para treinar com segurança, use a nota fictícia `exemplos/nota_exemplo.xml` (fica na pasta do programa).
 
 ## Primeira vez
-1. Abra o VHM. Se pedir a planilha de referência, escolha-a ([03-trocar-planilha.md](03-trocar-planilha.md)).
+1. Abra o VHM. A tabela oficial da Receita já vem carregada (o rodapé mostra quantas regras foram lidas).
 2. Em **Escritório**, configure a marca d'água ([05](05-escritorio-marca-dagua.md)). É opcional, mas deixa os PDFs com a sua cara.
 
 ## Auditar uma nota só
@@ -45,7 +45,7 @@ Ao terminar, clique **Abrir Pasta dos PDFs**. Dentro da pasta do lote:
 ## Se algo não sair como esperado
 | Sintoma | O que fazer |
 |---|---|
-| "Falta a planilha de referência" | Escolha a planilha em **Configurações** |
+| "Falta a planilha de referência" | Em **Configurações**, clique em **Voltar à tabela que veio com o programa** ou **Atualizar tabela da Receita** |
 | CNAE não encontrado | Sem internet, CNPJ inexistente ou API fora do ar. Tente de novo; desligue a consulta para conferir só a nota |
 | Aviso "CNAE sem mapeamento" | O CNAE ainda não está no mapa. Inclua-o ([04](04-mapa-de-cnae.md)) |
 | PDF não abre / nome repetido | O programa cria `(2)`, `(3)`... se o arquivo estiver aberto |

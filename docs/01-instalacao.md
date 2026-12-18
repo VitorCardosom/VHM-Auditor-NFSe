@@ -1,7 +1,7 @@
 # 1. Instalação
 
 ## Para usar o programa (sem mexer em código)
-1. Baixe **`VHM-Instalador-1.0.0.exe`** na página de *Releases* do projeto.
+1. Baixe **`VHM-Instalador-1.1.0.exe`** na página de *Releases* do projeto.
 2. Dê dois cliques no arquivo. Se o Windows avisar que o editor é desconhecido, clique em **Mais informações → Executar assim mesmo**
    (o instalador ainda não tem assinatura digital paga).
 3. Siga o assistente, sempre em **Avançar**:
@@ -16,14 +16,14 @@
 | Resumo | Clique em **Instalar**. |
 | Concluir | Deixe marcado **Abrir o VHM agora** se quiser começar já. |
 
-4. Na **primeira abertura**, o programa pede a planilha de referência. Veja [03-trocar-planilha.md](03-trocar-planilha.md).
+4. Pronto. O programa já vem com a tabela oficial da Receita; não é preciso baixar nem escolher planilha nenhuma. Para atualizá-la no futuro, veja [03-trocar-planilha.md](03-trocar-planilha.md).
 
 ## Onde ficam as coisas
 | O quê | Onde |
 |---|---|
 | Programa | A pasta que você escolheu na instalação |
 | PDFs gerados | Pasta `Relatorios_PDF` dentro da pasta do programa; se ela não for gravável, `Documentos\Auditor_NFSe_Relatorios` |
-| Dados do escritório, planilha escolhida, mapa de CNAE editado, cache de CNPJ | `%LOCALAPPDATA%\Auditor_NFSe` |
+| Dados do escritório, tabela atualizada, planilha escolhida, mapa de CNAE editado, cache de CNPJ | `%LOCALAPPDATA%\Auditor_NFSe` |
 
 ## Desinstalar
 **Configurações do Windows → Aplicativos → VHM Auditor NFS-e → Desinstalar** (ou o atalho *Desinstalar VHM* no Menu Iniciar).

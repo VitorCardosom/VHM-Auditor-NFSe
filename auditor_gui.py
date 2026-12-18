@@ -22,6 +22,7 @@ from typing import Callable
 
 import marca
 import sobre
+import tabela_receita
 import tema
 from tema import px
 from auditor_nfse import (
@@ -792,8 +793,9 @@ class AuditorApp:
 
         tk.Label(
             sheet_card,
-            text="O programa cruza as notas com a planilha oficial da Reforma Tributária (.xlsx). Escolha o arquivo uma vez; "
-            "para atualizar, é só escolher uma planilha mais nova. O formato está em docs/03-trocar-planilha.md.",
+            text="O programa já vem com a tabela oficial da Reforma Tributária, gerada dos dados públicos da Receita Federal. "
+            "Quando a Receita publicar dados novos, clique em \"Atualizar tabela da Receita\" (precisa de internet). "
+            "Também é possível escolher outra planilha .xlsx no mesmo formato (docs/03-trocar-planilha.md).",
             bg=BG_CARD,
             fg=TEXT_MUTED,
             font=("Segoe UI", 9),
@@ -828,13 +830,19 @@ class AuditorApp:
 
         btn_row = tk.Frame(sheet_card, bg=BG_CARD)
         btn_row.pack(fill="x")
+        self.update_table_btn = tema.Botao(btn_row, "Atualizar tabela da Receita", self._atualizar_tabela_receita, "ouro")
+        self.update_table_btn.pack(side="left", padx=(0, px(8)))
         tema.Botao(btn_row, "Escolher planilha...", self._choose_excel, "escuro").pack(side="left", padx=(0, px(8)))
-        self.reset_excel_btn = tema.Botao(btn_row, "Voltar à planilha padrão", self._reset_default_excel, "contorno")
+        self.reset_excel_btn = tema.Botao(btn_row, "Voltar à tabela que veio com o programa", self._reset_default_excel, "contorno")
         self.reset_excel_btn.pack(side="left")
 
-        # Card de informações de saída PDF
-        pdf_card = tk.Frame(container, bg=BG_CARD, padx=16, pady=14, highlightbackground=BORDER_COLOR, highlightthickness=1)
-        pdf_card.pack(fill="x")
+        # Pasta dos PDFs e mapa de CNAE lado a lado (cabem em janelas baixas)
+        linha_inferior = tk.Frame(container, bg=BG_MAIN)
+        linha_inferior.pack(fill="x")
+        linha_inferior.columnconfigure(0, weight=1, uniform="cartoes")
+        linha_inferior.columnconfigure(1, weight=1, uniform="cartoes")
+        pdf_card = tk.Frame(linha_inferior, bg=BG_CARD, padx=16, pady=14, highlightbackground=BORDER_COLOR, highlightthickness=1)
+        pdf_card.grid(row=0, column=0, sticky="nsew", padx=(0, px(6)))
         tk.Label(
             pdf_card,
             text="Pasta de Destino dos Relatórios PDF",
@@ -845,6 +853,8 @@ class AuditorApp:
         tk.Label(
             pdf_card,
             text=str(DEFAULT_OUTPUT_DIR),
+            wraplength=px(400),
+            justify="left",
             bg=BG_SUBTLE,
             fg=TEXT_PRIMARY,
             font=("Segoe UI", 9),
@@ -856,24 +866,25 @@ class AuditorApp:
         ).pack(fill="x", pady=(6, 10))
         tema.Botao(pdf_card, "Abrir Pasta de PDFs", self._open_pdf_folder, "escuro").pack(anchor="w")
 
-        mapa_card = tema.cartao(container, padx=16, pady=14)
-        mapa_card.pack(fill="x", pady=(12, 0))
+        mapa_card = tema.cartao(linha_inferior, padx=16, pady=14)
+        mapa_card.grid(row=0, column=1, sticky="nsew", padx=(px(6), 0))
         tk.Label(mapa_card, text="Mapa de CNAE → serviço", bg=BG_CARD, fg=ACCENT_DARK, font=("Segoe UI", 11, "bold")).pack(anchor="w")
         tk.Label(
             mapa_card,
             text="Define o código, o NBS e a classificação recomendados para cada CNAE. A primeira linha de cada CNAE é o padrão. "
             "Salve o arquivo e rode a auditoria de novo; não precisa reiniciar. Veja docs/04-mapa-de-cnae.md.",
-            bg=BG_CARD, fg=TEXT_MUTED, font=("Segoe UI", 9), wraplength=820, justify="left",
+            bg=BG_CARD, fg=TEXT_MUTED, font=("Segoe UI", 9), wraplength=px(400), justify="left",
         ).pack(anchor="w", pady=(4, 10))
         tema.Botao(mapa_card, "Editar mapa de CNAE (abre no Excel)", self._editar_mapa, "escuro").pack(anchor="w")
 
     def _refresh_excel_mode_labels(self) -> None:
+        da_receita = bool(tabela_receita.origem(Path(self.excel_var.get())))
         if self._is_custom_excel:
-            self.excel_mode_var.set("PLANILHA PERSONALIZADA")
-            self.mode_badge_lbl.configure(bg=WARN_BG, fg=WARN_FG)
+            self.excel_mode_var.set("TABELA DA RECEITA ATUALIZADA" if da_receita else "PLANILHA PERSONALIZADA")
+            self.mode_badge_lbl.configure(bg=OK_BG if da_receita else WARN_BG, fg=OK_FG if da_receita else WARN_FG)
             self.reset_excel_btn.configure(state="normal")
         else:
-            self.excel_mode_var.set("PLANILHA PADRÃO")
+            self.excel_mode_var.set("TABELA DA RECEITA" if da_receita else "PLANILHA PADRÃO")
             self.mode_badge_lbl.configure(bg=OK_BG, fg=OK_FG)
             self.reset_excel_btn.configure(state="disabled")
 
@@ -921,9 +932,9 @@ class AuditorApp:
 
         self.tabela = tab
         stats = f"{len(tab.servicos)} regras de serviços (LC 116) e {len(tab.cclasstrib_map)} classificações."
-        self.excel_stats_var.set(stats)
-        origem_lbl = "Personalizada" if self._is_custom_excel else "Padrão"
-        self.status_bar_var.set(f"Tabela REF.T ({origem_lbl}) carregada: {stats}")
+        procedencia = tabela_receita.origem(Path(self.excel_var.get()))
+        self.excel_stats_var.set(f"{stats}  {procedencia}." if procedencia else stats)
+        self.status_bar_var.set(f"Tabela carregada: {stats}")
         if self.xml_path_var.get().strip() and Path(self.xml_path_var.get().strip()).exists():
             self._run_xml_audit()
 
@@ -943,12 +954,63 @@ class AuditorApp:
             self.status_bar_var.set("Carregando planilha REF.T personalizada...")
             self._load_table_async()
 
+    def _atualizar_tabela_receita(self) -> None:
+        if str(self.update_table_btn["state"]) == "disabled":
+            return
+        if not messagebox.askyesno(
+            "Atualizar tabela da Receita",
+            "O programa vai baixar os dados públicos mais recentes da Receita Federal (cerca de 5 MB, do repositório "
+            "oficial da calculadora da Reforma Tributária no GitHub) e montar uma tabela nova.\n\n"
+            "Nenhum dado seu ou dos seus clientes é enviado. Leva cerca de um minuto. Continuar?",
+        ):
+            return
+        destino = Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "Auditor_NFSe" / tabela_receita.SAIDA_PADRAO.name
+        provisorio = destino.with_suffix(".tmp.xlsx")
+        self.update_table_btn.configure(state="disabled", text="Atualizando...")
+
+        def avisar(msg: str) -> None:
+            self.root.after(0, lambda: self.status_bar_var.set(msg))
+
+        def concluir(resumo: dict | None, erro: str) -> None:
+            self.update_table_btn.configure(state="normal", text="Atualizar tabela da Receita")
+            if resumo is None:
+                self.status_bar_var.set("A tabela não foi atualizada.")
+                messagebox.showerror("Atualizar tabela da Receita",
+                                     f"Não foi possível atualizar. A tabela atual continua em uso.\n\n{erro}")
+                return
+            self._is_custom_excel = True
+            self.excel_var.set(str(destino))
+            self._save_excel_preference(destino)
+            self._refresh_excel_mode_labels()
+            self._load_table_async()
+            messagebox.showinfo(
+                "Tabela atualizada",
+                f"Tabela da Receita atualizada: {resumo['regras']} regras de serviço e "
+                f"{resumo['classificacoes']} classificações (commit {str(resumo['commit'])[:7]}).",
+            )
+
+        def trabalho() -> None:
+            try:
+                destino.parent.mkdir(parents=True, exist_ok=True)
+                resumo = tabela_receita.gerar(provisorio, progresso=avisar)
+                validar_planilha(provisorio)
+                lida = ReformaTabela(provisorio)  # confere que o programa consegue ler antes de trocar
+                provisorio.replace(destino)
+                resumo["regras"], resumo["classificacoes"] = len(lida.servicos), len(lida.cclasstrib_map)
+                resultado, erro = resumo, ""
+            except BaseException as exc:  # noqa: BLE001 - SystemExit também vem do gerador
+                provisorio.unlink(missing_ok=True)
+                resultado, erro = None, str(exc) or exc.__class__.__name__
+            self.root.after(0, lambda: concluir(resultado, erro))
+
+        threading.Thread(target=trabalho, daemon=True).start()
+
     def _reset_default_excel(self) -> None:
         self._is_custom_excel = False
         self.excel_var.set(str(DEFAULT_EXCEL))
         self._save_excel_preference(None)
         self._refresh_excel_mode_labels()
-        self.status_bar_var.set("Restaurando planilha REF.T integrada padrão...")
+        self.status_bar_var.set("Voltando à tabela que veio com o programa...")
         self._load_table_async()
 
     def _choose_xml(self) -> None:

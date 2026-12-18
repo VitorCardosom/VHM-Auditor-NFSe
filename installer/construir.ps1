@@ -16,4 +16,4 @@ $iscc = @("$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe", "${env:ProgramFile
 if (-not $iscc) { throw "Inno Setup 6 não encontrado. Instale em https://jrsoftware.org/isinfo.php" }
 & $iscc "installer\VHM.iss"
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou." }
-Write-Host "Pronto: dist\VHM-Instalador-1.0.0.exe"
+Write-Host "Pronto: dist\VHM-Instalador-1.1.0.exe"

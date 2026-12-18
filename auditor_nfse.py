@@ -49,24 +49,18 @@ BASE_DIR = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False
 RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", BASE_DIR))
 
 
+PLANILHA_RECEITA = "tabela_reforma_receita.xlsx"  # gerada dos dados públicos da Receita (vem com o programa)
+PLANILHA_ANTIGA = "Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx"  # nome aceito por compatibilidade
+
+
 def resolve_default_excel() -> Path:
-    """Planilha padrão: variável AUDITOR_PLANILHA, pasta REF.T ao lado do programa ou a embutida no executável."""
+    """Planilha padrão: AUDITOR_PLANILHA, depois REF.T ao lado do programa, depois a que vem embutida."""
     indicada = os.environ.get("AUDITOR_PLANILHA", "").strip()
     if indicada:
         return Path(indicada)
-    bundled_excel = RESOURCE_DIR / "REF.T" / "Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx"
-    local_excel = BASE_DIR / "REF.T" / "Tabela-cClassTrib-CST-IBS-CBS-Servicos.xlsx"
-    if getattr(sys, "frozen", False):
-        if bundled_excel.exists():
-            return bundled_excel
-        if local_excel.exists():
-            return local_excel
-        return bundled_excel
-    if local_excel.exists():
-        return local_excel
-    if bundled_excel.exists():
-        return bundled_excel
-    return local_excel
+    candidatos = [BASE_DIR / "REF.T" / PLANILHA_RECEITA, BASE_DIR / "REF.T" / PLANILHA_ANTIGA,
+                  RESOURCE_DIR / "REF.T" / PLANILHA_RECEITA]
+    return next((c for c in candidatos if c.exists()), candidatos[-1])
 
 
 def resolve_output_dir() -> Path:

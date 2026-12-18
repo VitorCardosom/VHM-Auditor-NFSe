@@ -1,7 +1,7 @@
 ﻿; Instalador do VHM Auditor NFS-e (Inno Setup 6). Gere com installer\construir.ps1
 #define AppNome "VHM"
 #define AppCompleto "VHM Auditor NFS-e"
-#define AppVersao "1.0.0"
+#define AppVersao "1.1.0"
 #define AppAutor "VHM — Vitor H. Cardoso de Moura"
 
 [Setup]
@@ -48,7 +48,8 @@ Source: "..\NOTICES.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\README.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\docs\*"; DestDir: "{app}\docs"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\exemplos\*"; DestDir: "{app}\exemplos"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "..\REF.T\LEIA-ME.txt"; DestDir: "{app}\REF.T"; Flags: ignoreversion
+Source: "..\REF.T\LEIA-ME.txt"; DestDir: "{app}\REF.T"; Flags: ignoreversion
+Source: "..\REF.T\tabela_reforma_receita.xlsx"; DestDir: "{app}\REF.T"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppNome}"; Filename: "{app}\VHM.exe"; Tasks: startmenuicon
